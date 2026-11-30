@@ -1,0 +1,11 @@
+.env
+venv/
+node_modules/
+__pycache__/
+*.pyc
+reports/generated/
+*.db-wal
+*.db-shm
+*.db
+*.backup*
+.venv/

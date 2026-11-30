@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+    <title>AccessAble AI | Intelligent Accessibility Auditor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-effects" aria-hidden="true">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+    <!-- AUTHENTICATION -->
+    <section id="auth-section" class="auth-section">
+
+        <div class="auth-card glass-card">
+
+            <div class="logo">
+                <span class="logo-icon">A</span>
+                <span>AccessAble <strong>AI</strong></span>
+            </div>
+
+            <div class="auth-intro">
+                <span class="eyebrow">INTELLIGENT ACCESSIBILITY PLATFORM</span>
+                <h1 id="auth-heading">Welcome Back</h1>
+                <p id="auth-description">
+                    Sign in to access your accessibility dashboard.
+                </p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="login-tab" class="active">Login</button>
+                <button type="button" id="signup-tab">Sign Up</button>
+            </div>
+
+            <form id="login-form">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email"
+                    placeholder="Enter your email" autocomplete="email" required>
+
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
+
+                <button type="submit" class="auth-submit">
+                    Login to Dashboard <span>→</span>
+                </button>
+            </form>
+
+            <form id="signup-form" hidden>
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name"
+                    placeholder="Enter your name" autocomplete="name" required>
+
+                <label for="signup-email">Email Address</label>
+                <input type="email" id="signup-email"
+                    placeholder="Enter your email" autocomplete="email" required>
+
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password"
+                    placeholder="Create a password"
+                    minlength="8" autocomplete="new-password" required>
+
+                <button type="submit" class="auth-submit">
+                    Create Account <span>→</span>
+                </button>
+            </form>
+
+            <p id="auth-message" role="status" aria-live="polite"></p>
+
+            <div class="auth-footer">
+                AI-powered accessibility. Built for everyone.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+    <div id="app-shell" hidden>
+
+        <!-- NAVIGATION -->
+        <header class="navbar glass-card">
+
+            <a href="#dashboard" class="logo">
+                <span class="logo-icon">A</span>
+                <span>AccessAble <strong>AI</strong></span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#scanner">Scanner</a>
+                <a href="#results">Results</a>
+                <a href="#history">History</a>
+            </nav>
+
+            <div class="nav-right">
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    AI Auditor
+                </div>
+
+                <div class="user-controls">
+                    <span id="user-name">User</span>
+                    <button type="button" id="logout-button">Logout</button>
+                </div>
+
+            </div>
+        </header>
+
+
+        <main class="container" id="dashboard">
+
+            <!-- HERO -->
+            <section class="hero glass-card">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        ✦ AI-POWERED WEB ACCESSIBILITY
+                    </span>
+
+                    <h1>
+                        Build a Web<br>
+                        <span>Without Barriers.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover accessibility issues, understand their impact
+                        and generate intelligent solutions with AI-powered
+                        website analysis.
+                    </p>
+
+                    <a href="#scanner" class="primary-button">
+                        Start Accessibility Scan <span>→</span>
+                    </a>
+
+                    <div class="hero-tags">
+                        <span>✦ Smart Detection</span>
+                        <span>✦ WCAG Analysis</span>
+                        <span>✦ AI Recommendations</span>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="hero-core">
+                        <span class="hero-core-icon">A</span>
+                        <span>ACCESSIBILITY</span>
+                        <strong>AI</strong>
+                    </div>
+                    <div class="floating-chip chip-one">✓ WCAG</div>
+                    <div class="floating-chip chip-two">✦ AI SCAN</div>
+                    <div class="floating-chip chip-three">∞ INCLUSIVE</div>
+                </div>
+
+            </section>
+
+
+            <!-- SCANNER -->
+            <section class="scanner-section glass-card" id="scanner">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">01 / WEBSITE ANALYSIS</p>
+                        <h2>Accessibility Scanner</h2>
+                        <p>Enter a public website URL to begin your analysis.</p>
+                    </div>
+                    <div class="section-icon">⌕</div>
+                </div>
+
+                <div id="scan-form">
+                    <label for="website-url">Website URL</label>
+
+                    <div class="input-group">
+                        <input
+                            type="url"
+                            id="website-url"
+                            placeholder="https://example.com"
+                            required
+                        >
+
+                        <button type="button" id="scan-button">
+                            <span>Scan Website</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="scan-message" role="status" aria-live="polite"></p>
+
+                <div class="scanner-note">
+                    <span>🔒</span>
+                    Enter a publicly accessible website URL for analysis.
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section class="results-section" id="results">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">02 / ANALYTICS</p>
+                        <h2>Accessibility Overview</h2>
+                        <p>Understand your website's accessibility performance.</p>
+                    </div>
+                    <span class="live-label">
+                        <span class="status-dot"></span> SCAN INSIGHTS
+                    </span>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card glass-card score-card">
+                        <div class="stat-top">
+                            <span>Accessibility Score</span>
+                            <span class="stat-icon">◉</span>
+                        </div>
+                        <h3 id="accessibility-score">--</h3>
+                        <span id="score-status">Awaiting scan</span>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-top">
+                            <span>Total Issues</span>
+                            <span class="stat-icon">⌘</span>
+                        </div>
+                        <h3 id="total-issues">--</h3>
+                        <span>Detected violations</span>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-top">
+                            <span>Critical Issues</span>
+                            <span class="stat-icon">⚠</span>
+                        </div>
+                        <h3 id="critical-issues">--</h3>
+                        <span>High priority findings</span>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-top">
+                            <span>Passed Checks</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <h3 id="passed-checks">--</h3>
+                        <span>Successful checks</span>
+                    </div>
+
+                </div>
+
+                <!-- SCAN COVERAGE AND SEVERITY ANALYTICS -->
+                <div class="scan-metrics-panel glass-card" id="scan-metrics-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">SCAN INTELLIGENCE</p>
+                            <h2>Detection Coverage</h2>
+                            <p id="score-disclaimer">The score is an application-generated estimate, not an official WCAG score.</p>
+                        </div>
+                        <span class="ai-badge">AXE + CUSTOM ENGINE</span>
+                    </div>
+                    <div class="coverage-grid">
+                        <div class="coverage-item"><span>axe-core violations</span><strong id="axe-violations">--</strong></div>
+                        <div class="coverage-item"><span>Custom findings</span><strong id="custom-findings">--</strong></div>
+                        <div class="coverage-item"><span>Checks needing review</span><strong id="incomplete-checks">--</strong></div>
+                        <div class="coverage-item"><span>Inapplicable checks</span><strong id="inapplicable-checks">--</strong></div>
+                    </div>
+                    <div class="severity-breakdown">
+                        <h3>Severity distribution</h3>
+                        <div id="severity-breakdown" class="severity-bars"><p>Severity data will appear after a scan.</p></div>
+                    </div>
+                </div>
+
+                <!-- ISSUES -->
+                <div class="issues-panel glass-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">DETECTION ENGINE</p>
+                            <h2>Detected Accessibility Issues</h2>
+                        </div>
+                        <span class="panel-symbol">⌘</span>
+                    </div>
+
+                    <div id="issues-container">
+                        <div class="empty-state">
+                            <span class="empty-icon">◎</span>
+                            <p>Your scan results will appear here.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- AI ACTIONS -->
+                <div class="action-panel glass-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">INTELLIGENT ASSISTANCE</p>
+                            <h2>AI-Powered Assistance</h2>
+                            <p>
+                                Understand problems and explore suggested
+                                accessibility solutions.
+                            </p>
+                        </div>
+                        <span class="ai-badge">✦ GEMINI AI</span>
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button type="button" id="explain-button" disabled>
+                            <span>✦</span> Explain Issues with AI
+                        </button>
+
+                        <button type="button" id="fix-button" disabled>
+                            <span>⌘</span> Generate Code Fixes
+                        </button>
+
+                        <button type="button" id="report-button" disabled>
+                            <span>↓</span> Generate PDF Report
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI RESULTS -->
+                <div class="ai-panel glass-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">AI INTELLIGENCE</p>
+                            <h2>AI Analysis</h2>
+                        </div>
+                        <span class="ai-badge">✦ SMART INSIGHTS</span>
+                    </div>
+
+                    <div id="ai-results">
+                        <div class="empty-state">
+                            <span class="empty-icon">✧</span>
+                            <p>
+                                AI explanations and suggested fixes
+                                will appear here after scanning.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+            <section class="history-section glass-card" id="history">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">03 / TRACK YOUR PROGRESS</p>
+                        <h2>Scan History</h2>
+                        <p>Review your previous website accessibility scans.</p>
+                    </div>
+
+                    <button type="button" id="history-button">
+                        ↻ Refresh History
+                    </button>
+
+                </div>
+
+                <div id="history-container">
+                    <div class="empty-state">
+                        <span class="empty-icon">◷</span>
+                        <p>Your previous scans will appear here.</p>
+                    </div>
+                </div>
+
+                <div id="comparison-container" class="comparison-panel" hidden aria-live="polite"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="logo">
+                <span class="logo-icon">A</span>
+                <span>AccessAble <strong>AI</strong></span>
+            </div>
+
+            <p>Making the Web Accessible for Everyone.</p>
+
+            <p class="footer-note">
+                Automated results are not a substitute for manual
+                accessibility testing.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
